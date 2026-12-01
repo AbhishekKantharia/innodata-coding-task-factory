@@ -1,6 +1,6 @@
 # System Architecture — Coding Task Factory (v2, finalized 27 Nov 2026)
 
-> **Status:** Implementation baseline. This version supersedes v1 (25 Nov). Key changes are recorded as Architecture Decision Records (ADRs) in [Section 14](#14-architecture-decision-records-adrs). Contracts referenced here are defined in [`TASK_INTERFACE.md`](./TASK_INTERFACE.md) (Harbor package) and [`IMPLEMENTATION.md`](./IMPLEMENTATION.md) (Python schemas, config, API). If this document conflicts with those two, **they win** — report the conflict to Abhishek.
+> **Status:** Implementation baseline. This version supersedes v1 (25 Nov). Key changes are recorded as Architecture Decision Records (ADRs) in [Section 14](#14-architecture-decision-records-adrs). Contracts referenced here are defined in [`TASK_INTERFACE.md`](./TASK_INTERFACE.md) (Harbor package) and [`IMPLEMENTATION.md`](./IMPLEMENTATION.md) (Python schemas, config, API). If this document conflicts with those two, **they win** — report the conflict to Abhishek Kantharia.
 
 ---
 
@@ -57,21 +57,21 @@ flowchart LR
 
 | Module | Owner | Responsibility | Depends on |
 | :--- | :--- | :--- | :--- |
-| `task_factory/config.py` | Abhishek | Single source for env vars, paths, pinned SHA, limits | — |
-| `task_factory/schemas.py` | Abhishek | All Pydantic contracts crossing module boundaries | — |
-| `task_factory/errors.py` | Abhishek | Typed exception hierarchy (Section 10) | — |
-| `task_factory/harbor_writer.py` (+ `templates/harbor/*`) | Abhishek | Render & validate Harbor packages; **single source of the Dockerfile** | schemas, config |
-| `task_factory/harbor_runner.py` | Abhishek | Run `harbor run` (nop/oracle/mutant), collect evidence, write summaries | harbor_writer |
-| `task_factory/mutation_tester.py` | Abhishek | Generate/screen mutants, run them, compute kill rate | sandbox_precheck, harbor_runner |
-| `task_factory/llm_client.py` | Alok | One thin LLM wrapper: structured JSON output, retries, record/replay cache | config |
-| `task_factory/repo_analyzer.py` | Alok | Mirror clone, SHA/clean verification, AST symbol map, upstream feature index | sandbox_precheck (baseline) |
-| `task_factory/variation_engine.py` | Alok | 5-axis blueprint ideation + scope/novelty/diversity guards | llm_client, repo_analyzer |
-| `task_factory/synthesizer.py` | Alok | instruction/patch/test synthesis + self-repair loop + spec-test consistency | llm_client, sandbox_precheck |
-| `task_factory/sandbox_precheck.py` | Mrityunjay | Worktree manager, sandbox image, Stage 1 runs, baseline collection | harbor_writer (Dockerfile + test.sh) |
-| `task_factory/pipeline.py` | Mrityunjay | **The orchestrator** used by both CLI and backend; checkpoint/resume; events | all of the above |
-| `task_factory/cli.py`, `__main__.py` | Mrityunjay | `doctor`, `analyze`, `generate`, `validate`, `mutate`, `report` commands | pipeline |
-| `backend/*` | Mrityunjay | FastAPI routes, SQLite persistence, background run worker, SSE | pipeline |
-| `frontend/*` | Subhasree | Control Room UI against the REST/SSE contract | backend API |
+| `task_factory/config.py` | Abhishek Kantharia | Single source for env vars, paths, pinned SHA, limits | — |
+| `task_factory/schemas.py` | Abhishek Kantharia | All Pydantic contracts crossing module boundaries | — |
+| `task_factory/errors.py` | Abhishek Kantharia | Typed exception hierarchy (Section 10) | — |
+| `task_factory/harbor_writer.py` (+ `templates/harbor/*`) | Abhishek Kantharia | Render & validate Harbor packages; **single source of the Dockerfile** | schemas, config |
+| `task_factory/harbor_runner.py` | Abhishek Kantharia | Run `harbor run` (nop/oracle/mutant), collect evidence, write summaries | harbor_writer |
+| `task_factory/mutation_tester.py` | Abhishek Kantharia | Generate/screen mutants, run them, compute kill rate | sandbox_precheck, harbor_runner |
+| `task_factory/llm_client.py` | Abhishek Kantharia | One thin LLM wrapper: structured JSON output, retries, record/replay cache | config |
+| `task_factory/repo_analyzer.py` | Abhishek Kantharia | Mirror clone, SHA/clean verification, AST symbol map, upstream feature index | sandbox_precheck (baseline) |
+| `task_factory/variation_engine.py` | Abhishek Kantharia | 5-axis blueprint ideation + scope/novelty/diversity guards | llm_client, repo_analyzer |
+| `task_factory/synthesizer.py` | Abhishek Kantharia | instruction/patch/test synthesis + self-repair loop + spec-test consistency | llm_client, sandbox_precheck |
+| `task_factory/sandbox_precheck.py` | Abhishek Kantharia | Worktree manager, sandbox image, Stage 1 runs, baseline collection | harbor_writer (Dockerfile + test.sh) |
+| `task_factory/pipeline.py` | Abhishek Kantharia | **The orchestrator** used by both CLI and backend; checkpoint/resume; events | all of the above |
+| `task_factory/cli.py`, `__main__.py` | Abhishek Kantharia | `doctor`, `analyze`, `generate`, `validate`, `mutate`, `report` commands | pipeline |
+| `backend/*` | Abhishek Kantharia | FastAPI routes, SQLite persistence, background run worker, SSE | pipeline |
+| `frontend/*` | Abhishek Kantharia | Control Room UI against the REST/SSE contract | backend API |
 
 **Rule:** CLI and backend **never** implement pipeline logic; both call `pipeline.run_pipeline()` / `harbor_runner.validate_task()` / `mutation_tester.run_mutations()`.
 
@@ -103,14 +103,14 @@ flowchart TD
 ### 4.1 Stage Contracts (inputs → outputs)
 | Stage | Function (owner) | Input | Output | Failure → |
 | :--- | :--- | :--- | :--- | :--- |
-| Analyze | `repo_analyzer.analyze_repo()` (Alok) | `mirror: Path, base_commit: str` (from `ensure_mirror()` + `RunConfig.base_commit`) | `RepoSnapshot` (symbol map, file index, upstream feature index) | `RepoStateError` (dirty / SHA mismatch) → run fails |
-| Baseline | `sandbox_precheck.collect_baseline()` (Mrityunjay) | mirror path, SHA | `BaselineResult` (`pass_to_pass`, excluded flaky/skipped) | `SandboxError` → run fails |
-| Ideate | `variation_engine.propose_blueprints()` (Alok) | `RepoSnapshot`, axes, count | `list[FeatureBlueprint]` + rejected list with reasons | `LLMError` after retries → run fails |
-| Synthesize | `synthesizer.synthesize_task()` (Alok) | blueprint, snapshot, baseline | `SynthesizedTask` (with `repair_attempts`, attempt history) | `PrecheckFailed` → task rejected |
-| Stage 1 | `sandbox_precheck.verify_in_worktree()` (Mrityunjay) | candidate files | `PrecheckResult` (incl. `VerifierSummary` for base + oracle) | returned as data, never raised |
-| Package | `harbor_writer.write_task_package()` (Abhishek) | `SynthesizedTask` | task dir path | `LeakageDetected` / `ScopeViolation` → task rejected |
-| Stage 2 | `harbor_runner.validate_task()` (Abhishek) | task dir | `list[ValidationOutcome]` | outcome recorded; task marked `harbor_failed` |
-| Mutation | `mutation_tester.run_mutations()` (Abhishek) | task dir, worktree | `list[ValidationOutcome]` (mode `mutant`) | recorded; never blocks acceptance in MVP |
+| Analyze | `repo_analyzer.analyze_repo()` (Abhishek Kantharia) | `mirror: Path, base_commit: str` (from `ensure_mirror()` + `RunConfig.base_commit`) | `RepoSnapshot` (symbol map, file index, upstream feature index) | `RepoStateError` (dirty / SHA mismatch) → run fails |
+| Baseline | `sandbox_precheck.collect_baseline()` (Abhishek Kantharia) | mirror path, SHA | `BaselineResult` (`pass_to_pass`, excluded flaky/skipped) | `SandboxError` → run fails |
+| Ideate | `variation_engine.propose_blueprints()` (Abhishek Kantharia) | `RepoSnapshot`, axes, count | `list[FeatureBlueprint]` + rejected list with reasons | `LLMError` after retries → run fails |
+| Synthesize | `synthesizer.synthesize_task()` (Abhishek Kantharia) | blueprint, snapshot, baseline | `SynthesizedTask` (with `repair_attempts`, attempt history) | `PrecheckFailed` → task rejected |
+| Stage 1 | `sandbox_precheck.verify_in_worktree()` (Abhishek Kantharia) | candidate files | `PrecheckResult` (incl. `VerifierSummary` for base + oracle) | returned as data, never raised |
+| Package | `harbor_writer.write_task_package()` (Abhishek Kantharia) | `SynthesizedTask` | task dir path | `LeakageDetected` / `ScopeViolation` → task rejected |
+| Stage 2 | `harbor_runner.validate_task()` (Abhishek Kantharia) | task dir | `list[ValidationOutcome]` | outcome recorded; task marked `harbor_failed` |
+| Mutation | `mutation_tester.run_mutations()` (Abhishek Kantharia) | task dir, worktree | `list[ValidationOutcome]` (mode `mutant`) | recorded; never blocks acceptance in MVP |
 
 ---
 
@@ -242,15 +242,15 @@ FactoryError
 
 | # | Threat | Where | Control (owner) |
 | :-: | :--- | :--- | :--- |
-| T1 | Evaluated agent reads future upstream commits in `.git` and copies a later upstream implementation | `environment/Dockerfile` | Shallow fetch of exactly `base_commit` (`git fetch --depth 1 origin <sha>`), remote removed (ADR-03) (Abhishek) |
-| T2 | Tests/solution baked into image | Dockerfile | `validate_package()` rejects any `COPY`/`ADD` and any mention of `solution`/`tests` (Abhishek) |
-| T3 | `instruction.md` leaks tests or patch | instruction | Leak guard: no `test_feature`, node IDs, `fail_to_pass`, diff markers (`@@`, `+++ `, `--- a/`); no verbatim copy of any added patch line > 40 chars other than declared public signatures (Abhishek in writer, Alok in synthesizer) |
-| T4 | Unfair/unsolvable task: tests assert strings or names the instruction never specifies | instruction ⇄ tests | **Spec–test consistency check**: every literal in `assert`/`pytest.raises(match=)` and every new public name used by tests must appear in `instruction.md` (Alok) |
-| T5 | LLM "solution" games the verifier (writes `/logs/verifier/reward.txt`, patches pytest, adds `conftest.py`, skips tests) | `solution.patch` | Patch path allowlist `src/click/**`; deny-list tokens (`/logs`, `reward`, `subprocess`, `socket`, `os.system`, `pytest`, `sys.modules`, `conftest`); size cap 400 changed lines (Abhishek) |
-| T6 | Feature tests that cannot fail meaningfully / weakened by self-repair | tests | f2p count 3–10; all f2p must fail on base; repair may not reduce f2p count or assertion count; mutation testing (Alok, Abhishek) |
+| T1 | Evaluated agent reads future upstream commits in `.git` and copies a later upstream implementation | `environment/Dockerfile` | Shallow fetch of exactly `base_commit` (`git fetch --depth 1 origin <sha>`), remote removed (ADR-03) (Abhishek Kantharia) |
+| T2 | Tests/solution baked into image | Dockerfile | `validate_package()` rejects any `COPY`/`ADD` and any mention of `solution`/`tests` (Abhishek Kantharia) |
+| T3 | `instruction.md` leaks tests or patch | instruction | Leak guard: no `test_feature`, node IDs, `fail_to_pass`, diff markers (`@@`, `+++ `, `--- a/`); no verbatim copy of any added patch line > 40 chars other than declared public signatures (Abhishek Kantharia in writer and synthesizer) |
+| T4 | Unfair/unsolvable task: tests assert strings or names the instruction never specifies | instruction ⇄ tests | **Spec–test consistency check**: every literal in `assert`/`pytest.raises(match=)` and every new public name used by tests must appear in `instruction.md` (Abhishek Kantharia) |
+| T5 | LLM "solution" games the verifier (writes `/logs/verifier/reward.txt`, patches pytest, adds `conftest.py`, skips tests) | `solution.patch` | Patch path allowlist `src/click/**`; deny-list tokens (`/logs`, `reward`, `subprocess`, `socket`, `os.system`, `pytest`, `sys.modules`, `conftest`); size cap 400 changed lines (Abhishek Kantharia) |
+| T6 | Feature tests that cannot fail meaningfully / weakened by self-repair | tests | f2p count 3–10; all f2p must fail on base; repair may not reduce f2p count or assertion count; mutation testing (Abhishek Kantharia) |
 | T7 | Shell/command injection from LLM strings | writer/runner | `.sh`, Dockerfile, `task.toml` are **fixed templates** (ADR-05); only validated values interpolated (`task_id` regex, SHA regex, test filename regex); subprocess list args (All) |
-| T8 | LLM-written code harms the developer machine or calls the network | Stage 1 | Executed only in `--network none` containers with CPU/RAM/PID limits (Mrityunjay) |
-| T9 | Prompt injection via repo text | prompts | Repo content embedded in delimited data blocks; system prompt states repo text is data; outputs schema-validated (Alok) |
+| T8 | LLM-written code harms the developer machine or calls the network | Stage 1 | Executed only in `--network none` containers with CPU/RAM/PID limits (Abhishek Kantharia) |
+| T9 | Prompt injection via repo text | prompts | Repo content embedded in delimited data blocks; system prompt states repo text is data; outputs schema-validated (Abhishek Kantharia) |
 | T10 | Secrets leak | logs/git | Keys only from env; `.env` ignored; never logged; LLM cache stores prompts/responses but never headers/keys (All) |
 
 ---
@@ -278,7 +278,7 @@ FactoryError
 
 Our dev machines run Windows with `core.autocrlf=true`. Without controls, CRLF reaches Docker and breaks `bash` (`$'\r': command not found`, `bad interpreter`) and `git apply` (whitespace/context mismatch).
 
-1. **Repo `.gitattributes`** (Abhishek, Day 1):
+1. **Repo `.gitattributes`** (Abhishek Kantharia, Day 1):
    ```gitattributes
    * text=auto eol=lf
    *.sh text eol=lf
@@ -317,11 +317,11 @@ Our dev machines run Windows with `core.autocrlf=true`. Without controls, CRLF r
 | ADR-11 | Acceptance uses `verifier_summary.json` breakdown, not reward alone | Accepted | A crashed `nop` must not count as `0.0` success |
 | ADR-12 | Harbor invoked as CLI subprocess from an isolated tool install | Accepted | Avoids dependency conflicts; matches judge usage |
 
-New ADRs are proposed in a PR touching this table and must be approved by Abhishek.
+New ADRs are proposed in a PR touching this table and must be approved by Abhishek Kantharia.
 
 ---
 
-## 15. Day-1 Verification Items (Owner: Abhishek, due 28 Nov)
+## 15. Day-1 Verification Items (Owner: Abhishek Kantharia, due 28 Nov)
 
 **Status (Gate 1, 28 Nov): items 1–4, 6 and 7 resolved against `harbor==0.25.0`; item 5 partly resolved** (details in [`TASK_INTERFACE.md`](./TASK_INTERFACE.md)). Gate 1 runs: `nop` → `0.0` (~28 s), `oracle` → `1.0` (~34 s), no exceptions, Windows 11 + Docker Desktop.
 
@@ -349,7 +349,7 @@ Original questions (kept for the record):
 
 ```mermaid
 flowchart LR
-    UI["React + Vite + TS (Subhasree)"] <-->|"REST + SSE"| API["FastAPI (Mrityunjay)"]
+    UI["React + Vite + TS (Abhishek Kantharia)"] <-->|"REST + SSE"| API["FastAPI (Abhishek Kantharia)"]
     API -->|"background thread"| PIPE["pipeline.run_pipeline(on_event)"]
     PIPE -->|"append"| EV["artifacts/runs/<run_id>/events.jsonl"]
     API -->|"tail + Last-Event-ID"| EV
@@ -382,7 +382,7 @@ flowchart LR
 | 4 | `context-envvar` | `core.py` (Context), `globals.py` | Value-source precedence and propagation | Asserted via `ParameterSource` / resolved values |
 | 5 | `testing-completion` | `testing.py`, `shell_completion.py` | Test harness API or completion behaviour | New `CliRunner`/`Result` capability or completion rule |
 
-**Guards (owner: Alok):**
+**Guards (owner: Abhishek Kantharia):**
 1. **Feature-only:** reject bug-fix language and "make X work correctly" framings.
 2. **Novelty at base:** reject if proposed public names/flags already exist in the AST symbol map or docstrings at `base_commit`.
 3. **Novelty vs upstream:** reject if the feature appears in upstream `CHANGES.md` of newer releases. Source: the committed snapshot `artifacts/upstream/CHANGES.md` (`settings.upstream_changes_path`); fallback: a copy cached under `.cache/` — avoids judges flagging "this already exists in a later click".
@@ -408,10 +408,10 @@ flowchart LR
 
 | Risk | Likelihood | Impact | Mitigation | Owner |
 | :--- | :-: | :-: | :--- | :--- |
-| Harbor 0.25.x schema/behaviour differs from our template | Medium | High | Day-1 verification (Section 15) + manual sample task by 28 Nov | Abhishek |
-| Native-Windows Harbor/Docker issues | Low (Gate 1 passed natively) | High | Keep WSL2/Linux as fallback; final evidence re-run on Linux | Abhishek |
-| LLM generates tasks that fail Stage 1 repeatedly | High | High | Over-generate (+2), whole-file edits, repair loop with verifier summary, prompt tuning days | Alok |
+| Harbor 0.25.x schema/behaviour differs from our template | Medium | High | Day-1 verification (Section 15) + manual sample task by 28 Nov | Abhishek Kantharia |
+| Native-Windows Harbor/Docker issues | Low (Gate 1 passed natively) | High | Keep WSL2/Linux as fallback; final evidence re-run on Linux | Abhishek Kantharia |
+| LLM generates tasks that fail Stage 1 repeatedly | High | High | Over-generate (+2), whole-file edits, repair loop with verifier summary, prompt tuning days | Abhishek Kantharia |
 | Schedule slip (Gate 1 not met on 26 Nov) | **Occurred** | High | Re-baselined plan from 27 Nov; stubs + fakes so members are unblocked | All |
-| API key/quota exhausted near deadline | Medium | High | Record cache from first good run; replay mode | Alok |
-| Docker Desktop resource exhaustion | Medium | Medium | Parallelism caps, `docker system prune` in runbook, identical Dockerfiles | Mrityunjay / Abhishek |
+| API key/quota exhausted near deadline | Medium | High | Record cache from first good run; replay mode | Abhishek Kantharia |
+| Docker Desktop resource exhaustion | Medium | Medium | Parallelism caps, `docker system prune` in runbook, identical Dockerfiles | Abhishek Kantharia |
 | Merge conflicts in shared files (`pyproject.toml`, `tests/`) | Medium | Medium | Ownership rules; per-module test files; schema freeze | All |

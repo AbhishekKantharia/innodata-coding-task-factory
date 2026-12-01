@@ -26,10 +26,10 @@ Details: [`docs/architecture.md`](./docs/architecture.md).
 
 | Member | Role | Owns |
 | :--- | :--- | :--- |
-| **Abhishek Kumar** *(Leader)* | Architecture, contracts, Harbor infra, validation, DevOps | `docs/`, root config, `task_factory/{config,schemas,errors,harbor_writer,harbor_runner,mutation_tester}.py`, Harbor templates, `artifacts/` |
-| **Alok Tiwari** | AI pipeline & task variation | `task_factory/{llm_client,repo_analyzer,variation_engine,synthesizer}.py`, `task_factory/prompts/` |
-| **Mrityunjay Pandey** | Orchestration, sandbox, CLI, backend | `task_factory/{cli,pipeline,sandbox_precheck}.py`, `backend/` |
-| **Subhasree Sahu** | Control Room UI | `frontend/` |
+| **Abhishek Kantharia** *(Leader)* | Architecture, contracts, Harbor infra, validation, DevOps | `docs/`, root config, `task_factory/{config,schemas,errors,harbor_writer,harbor_runner,mutation_tester}.py`, Harbor templates, `artifacts/` |
+| **Abhishek Kantharia** | AI pipeline & task variation | `task_factory/{llm_client,repo_analyzer,variation_engine,synthesizer}.py`, `task_factory/prompts/` |
+| **Abhishek Kantharia** | Orchestration, sandbox, CLI, backend | `task_factory/{cli,pipeline,sandbox_precheck}.py`, `backend/` |
+| **Abhishek Kantharia** | Control Room UI | `frontend/` |
 
 AI coding agents and contributors: read [`AGENTS.md`](./AGENTS.md) first (rules, ownership, session preamble).
 

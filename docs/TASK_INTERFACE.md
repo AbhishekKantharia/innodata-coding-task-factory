@@ -2,7 +2,7 @@
 
 This document is the **single source of truth** for the task package format produced by `task_factory/harbor_writer.py`, consumed by Harbor (`harbor==0.25.*`), executed by the Stage 1 sandbox (`sandbox_precheck.py`), and displayed in the Control Room.
 
-> **Verification status (Gate 1, 28 Nov 2026):** Verified against **`harbor==0.25.0`** on Windows 11 + Docker Desktop using `tests/fixtures/sample_task/click-00-manual-sample`: `nop` → `0.0` (~28 s) and `oracle` → `1.0` (~34 s), `exception_info: null` in both trials. Facts below come from those runs and Harbor 0.25.0's own task-config model and CLI. Anything still marked **[VERIFY]** is not yet confirmed; do not build on it. See [`architecture.md` §15](./architecture.md#15-day-1-verification-items-owner-abhishek-due-28-nov).
+> **Verification status (Gate 1, 28 Nov 2026):** Verified against **`harbor==0.25.0`** on Windows 11 + Docker Desktop using `tests/fixtures/sample_task/click-00-manual-sample`: `nop` → `0.0` (~28 s) and `oracle` → `1.0` (~34 s), `exception_info: null` in both trials. Facts below come from those runs and Harbor 0.25.0's own task-config model and CLI. Anything still marked **[VERIFY]** is not yet confirmed; do not build on it. See [`architecture.md` §15](./architecture.md#15-day-1-verification-items-owner-abhishek-kantharia-due-28-nov).
 
 **v2 changes vs v1:** shallow-fetch Dockerfile (no future upstream history), pinned `pytest`, node-ID-exact reward plugin instead of JUnit parsing, `verifier_summary.json` schema, `--continue-on-collection-errors`, deterministic env vars, `task_id` regex, package validation checklist. Rationale: [`architecture.md` §14](./architecture.md#14-architecture-decision-records-adrs).
 

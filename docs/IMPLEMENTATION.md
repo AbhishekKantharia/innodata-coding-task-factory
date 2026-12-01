@@ -2,7 +2,7 @@
 
 Defines the tech stack, repository layout and ownership, environment setup, **frozen data contracts**, module function signatures, configuration, API contract, and engineering standards. Architecture rationale lives in [`architecture.md`](./architecture.md); the Harbor package format lives in [`TASK_INTERFACE.md`](./TASK_INTERFACE.md).
 
-> **Contract freeze:** Sections 4 and 5 are frozen once Abhishek merges `task_factory/schemas.py` (target **27 Nov, 18:00 IST**). Changes after that need an announced PR from Abhishek. **Additive** fields with defaults are allowed by announcement; renames/removals are not.
+> **Contract freeze:** Sections 4 and 5 are frozen once Abhishek Kantharia merges `task_factory/schemas.py` (target **27 Nov, 18:00 IST**). Changes after that need an announced PR from Abhishek Kantharia. **Additive** fields with defaults are allowed by announcement; renames/removals are not.
 
 ---
 
@@ -13,7 +13,7 @@ Defines the tech stack, repository layout and ownership, environment setup, **fr
 | Language & packaging | Python `3.11+`, single `pyproject.toml`, `pip install -e ".[dev]"` | `task_factory` + `backend` in one project |
 | Harbor evaluation | `harbor==0.25.*` installed as an **isolated tool** (`pipx`, `uv tool`, or a dedicated venv) + Docker Engine/Desktop. **Harbor 0.25.0 needs Python ≥ 3.12** in that tool env (the factory itself stays on 3.11+). | Invoked as a CLI subprocess via `HARBOR_BIN` (ADR-12); exact version recorded in `environment.json` |
 | Stage 1 sandbox | Docker (`docker run --network none`), image built from the Harbor Dockerfile template | ADR-01 |
-| LLM client | **One** provider SDK behind `task_factory/llm_client.py` | **Decision D1 (provisional, 28 Nov):** `google-genai` with default model `gemini-2.5-flash` (env-configurable; final model name confirmed by Alok). Implement that one + a `FakeLLM` for tests. Do not add multiple SDKs. |
+| LLM client | **One** provider SDK behind `task_factory/llm_client.py` | **Decision D1 (provisional, 28 Nov):** `google-genai` with default model `gemini-2.5-flash` (env-configurable; final model name confirmed by Abhishek Kantharia). Implement that one + a `FakeLLM` for tests. Do not add multiple SDKs. |
 | Git & analysis | `GitPython` (or `git` subprocess), stdlib `ast`, `difflib` | Worktrees, diffs, AST symbol map |
 | Backend | `fastapi`, `uvicorn`, `pydantic>=2`, `sqlalchemy>=2` (SQLite, WAL) | SSE via `StreamingResponse` (no extra lib) |
 | Frontend | React 18 + Vite + TypeScript + Tailwind + `react-diff-viewer-continued` | Talks only to the backend contract (Section 5) |
@@ -25,47 +25,47 @@ Defines the tech stack, repository layout and ownership, environment setup, **fr
 
 ```text
 innodata-coding-task-factory/
-├── AGENTS.md                         # [Abhishek] Agent & engineering rules
-├── README.md                         # [Abhishek] Overview + judge quickstart
-├── .gitignore / .gitattributes       # [Abhishek] Ignore rules / LF enforcement (architecture §13)
-├── .env.example                      # [Abhishek] All env vars from §4.2 with safe defaults
-├── pyproject.toml                    # [Abhishek] deps, ruff, pytest config (others request changes via PR comment)
-├── docker-compose.yml                # [Abhishek] Judge execution container (path-parity mount)
-├── .github/workflows/ci.yml          # [Abhishek]
-├── docs/                             # [Abhishek] Contracts & plans (others propose edits via PR)
+├── AGENTS.md                         # [Abhishek Kantharia] Agent & engineering rules
+├── README.md                         # [Abhishek Kantharia] Overview + judge quickstart
+├── .gitignore / .gitattributes       # [Abhishek Kantharia] Ignore rules / LF enforcement (architecture §13)
+├── .env.example                      # [Abhishek Kantharia] All env vars from §4.2 with safe defaults
+├── pyproject.toml                    # [Abhishek Kantharia] deps, ruff, pytest config (others request changes via PR comment)
+├── docker-compose.yml                # [Abhishek Kantharia] Judge execution container (path-parity mount)
+├── .github/workflows/ci.yml          # [Abhishek Kantharia]
+├── docs/                             # [Abhishek Kantharia] Contracts & plans (others propose edits via PR)
 │
 ├── task_factory/
-│   ├── __init__.py                   # [Abhishek] version string only
-│   ├── __main__.py                   # [Mrityunjay] `python -m task_factory`
-│   ├── cli.py                        # [Mrityunjay] doctor | analyze | generate | validate | mutate | report
-│   ├── pipeline.py                   # [Mrityunjay] Orchestrator shared by CLI + backend (ADR-06)
-│   ├── sandbox_precheck.py           # [Mrityunjay] Worktrees, sandbox image, Stage 1, baseline
-│   ├── config.py                     # [Abhishek] Settings (only place that reads os.environ)
-│   ├── schemas.py                    # [Abhishek] Frozen Pydantic contracts (§4.1)
-│   ├── errors.py                     # [Abhishek] Exception hierarchy (architecture §10)
-│   ├── harbor_writer.py              # [Abhishek] Render/validate packages, write_text_lf
-│   ├── harbor_runner.py              # [Abhishek] harbor run nop/oracle/mutant + evidence
-│   ├── mutation_tester.py            # [Abhishek] (P1) mutants + kill rate
-│   ├── templates/harbor/             # [Abhishek] Dockerfile, solve.sh, test.sh, reward_plugin.py, compute_reward.py, task.toml
-│   ├── llm_client.py                 # [Alok] Provider wrapper + record/replay cache + FakeLLM
-│   ├── prompts/                      # [Alok] Versioned prompt templates (*.md / *.txt)
-│   ├── repo_analyzer.py              # [Alok] Mirror, AST map, upstream feature index
-│   ├── variation_engine.py           # [Alok] Blueprints + scope/novelty/diversity guards
-│   └── synthesizer.py                # [Alok] instruction/patch/tests + self-repair + spec–test check
+│   ├── __init__.py                   # [Abhishek Kantharia] version string only
+│   ├── __main__.py                   # [Abhishek Kantharia] `python -m task_factory`
+│   ├── cli.py                        # [Abhishek Kantharia] doctor | analyze | generate | validate | mutate | report
+│   ├── pipeline.py                   # [Abhishek Kantharia] Orchestrator shared by CLI + backend (ADR-06)
+│   ├── sandbox_precheck.py           # [Abhishek Kantharia] Worktrees, sandbox image, Stage 1, baseline
+│   ├── config.py                     # [Abhishek Kantharia] Settings (only place that reads os.environ)
+│   ├── schemas.py                    # [Abhishek Kantharia] Frozen Pydantic contracts (§4.1)
+│   ├── errors.py                     # [Abhishek Kantharia] Exception hierarchy (architecture §10)
+│   ├── harbor_writer.py              # [Abhishek Kantharia] Render/validate packages, write_text_lf
+│   ├── harbor_runner.py              # [Abhishek Kantharia] harbor run nop/oracle/mutant + evidence
+│   ├── mutation_tester.py            # [Abhishek Kantharia] (P1) mutants + kill rate
+│   ├── templates/harbor/             # [Abhishek Kantharia] Dockerfile, solve.sh, test.sh, reward_plugin.py, compute_reward.py, task.toml
+│   ├── llm_client.py                 # [Abhishek Kantharia] Provider wrapper + record/replay cache + FakeLLM
+│   ├── prompts/                      # [Abhishek Kantharia] Versioned prompt templates (*.md / *.txt)
+│   ├── repo_analyzer.py              # [Abhishek Kantharia] Mirror, AST map, upstream feature index
+│   ├── variation_engine.py           # [Abhishek Kantharia] Blueprints + scope/novelty/diversity guards
+│   └── synthesizer.py                # [Abhishek Kantharia] instruction/patch/tests + self-repair + spec–test check
 │
-├── backend/                          # [Mrityunjay]
+├── backend/                          # [Abhishek Kantharia]
 │   ├── main.py                       # App factory, routes, CORS, error handlers
 │   ├── models.py / database.py       # SQLAlchemy tables (§4.3), SQLite WAL session
 │   └── service.py                    # Background run worker, event → DB/SSE bridge
 │
-├── frontend/                         # [Subhasree] (current layout: src/features, src/services, src/types)
+├── frontend/                         # [Abhishek Kantharia] (current layout: src/features, src/services, src/types)
 │
 ├── tests/                            # Unit/integration tests — file owned by the module's owner
-│   ├── conftest.py                   # [Abhishek] shared fixtures (tmp mirror, FakeLLM factory)
-│   ├── fixtures/                     # [Abhishek] sample_task/click-00-manual-sample + regenerate_sample_task.py
-│   └── test_<module>.py              # e.g. test_synthesizer.py → Alok, test_pipeline.py → Mrityunjay
+│   ├── conftest.py                   # [Abhishek Kantharia] shared fixtures (tmp mirror, FakeLLM factory)
+│   ├── fixtures/                     # [Abhishek Kantharia] sample_task/click-00-manual-sample + regenerate_sample_task.py
+│   └── test_<module>.py              # e.g. test_synthesizer.py → Abhishek Kantharia, test_pipeline.py → Abhishek Kantharia
 │
-├── artifacts/                        # [Abhishek] curated outputs (committed)
+├── artifacts/                        # [Abhishek Kantharia] curated outputs (committed)
 │   ├── upstream/CHANGES.md           # Upstream click changelog snapshot (novelty-vs-upstream guard)
 │   ├── tasks/<task_id>/              # Final Harbor packages
 │   ├── validation_evidence/          # Evidence bundle (TASK_INTERFACE §5)
@@ -93,7 +93,7 @@ python -m venv .venv
 # Windows: .venv\Scripts\Activate.ps1   |   Linux/macOS/WSL: source .venv/bin/activate
 pip install --upgrade pip
 pip install -e ".[dev]"
-cp .env.example .env                   # fill LLM key (Alok/Abhishek); others can use LLM_MODE=replay
+cp .env.example .env                   # fill LLM key (Abhishek Kantharia); others can use LLM_MODE=replay
 
 # 3. Harbor (isolated tool env; harbor 0.25.0 requires Python >= 3.12)
 pipx install --python python3.12 "harbor==0.25.*"      # or: uv tool install --python 3.12 "harbor==0.25.*"
@@ -102,13 +102,13 @@ pipx install --python python3.12 "harbor==0.25.*"      # or: uv tool install --p
 #                       set HARBOR_BIN=%USERPROFILE%\.harbor-venv\Scripts\harbor.exe   (or put it in .env)
 harbor --version                       # must print 0.25.x
 
-# 4. Factory self-check (after Mrityunjay's doctor lands)
+# 4. Factory self-check (after Abhishek Kantharia's doctor lands)
 python -m task_factory doctor
 ```
 
-**Windows notes:** native Windows `harbor run` works with Docker Desktop (verified at Gate 1, 28 Nov); WSL2/Linux also work and are the fallback. Docker Desktop must be running. After `.gitattributes` lands, run `git add --renormalize .` once (Abhishek) and re-clone or `git checkout` on other machines.
+**Windows notes:** native Windows `harbor run` works with Docker Desktop (verified at Gate 1, 28 Nov); WSL2/Linux also work and are the fallback. Docker Desktop must be running. After `.gitattributes` lands, run `git add --renormalize .` once (Abhishek Kantharia) and re-clone or `git checkout` on other machines.
 
-**Pinning the click commit (Abhishek, 27 Nov):**
+**Pinning the click commit (Abhishek Kantharia, 27 Nov):**
 ```bash
 git clone -c core.autocrlf=false https://github.com/pallets/click.git _tmp_click && cd _tmp_click
 git tag --sort=-v:refname | head -n 10
@@ -359,32 +359,32 @@ Exposed as a frozen Pydantic `Settings` object (`model_config = ConfigDict(froze
 ### 4.4 Module Function Signatures (pipeline handshake)
 
 ```python
-# llm_client.py (Alok)
+# llm_client.py (Abhishek Kantharia)
 class LLMClient:
     def complete_json(self, *, system: str, user: str, schema: type[T], purpose: str) -> T: ...
 def get_llm_client(mode: LLMMode | None = None) -> LLMClient          # FakeLLM in tests
 
-# repo_analyzer.py (Alok)
+# repo_analyzer.py (Abhishek Kantharia)
 def ensure_mirror() -> Path                                             # clone/verify .cache/click-mirror
 def analyze_repo(mirror: Path, base_commit: str) -> RepoSnapshot        # raises RepoStateError
 
-# sandbox_precheck.py (Mrityunjay)
+# sandbox_precheck.py (Abhishek Kantharia)
 def ensure_sandbox_image(base_commit: str) -> str                       # returns image tag
 def collect_baseline(mirror: Path, base_commit: str, runs: int = 3) -> BaselineResult
 def verify_in_worktree(task_id: str, attempt: int, candidate: CandidateFiles,
                        baseline: BaselineResult, *, full_suite: bool) -> PrecheckResult  # never raises on test failure
 
-# variation_engine.py (Alok)
+# variation_engine.py (Abhishek Kantharia)
 def propose_blueprints(snapshot: RepoSnapshot, axes: list[AxisSlug], count: int,
                        llm: LLMClient) -> tuple[list[FeatureBlueprint], list[RejectedBlueprint]]
 
-# synthesizer.py (Alok)
+# synthesizer.py (Abhishek Kantharia)
 def synthesize_task(blueprint: FeatureBlueprint, snapshot: RepoSnapshot, baseline: BaselineResult,
                     llm: LLMClient, emit: Callable[[str, str], None]) -> SynthesizedTask  # raises PrecheckFailed
 #   emit(level, message): level is "info" | "warn" | "error"; pipeline.py wraps it into a RunEvent
 #   (stage="synthesize"/"precheck", task_id=blueprint.task_id).
 
-# harbor_writer.py (Abhishek)
+# harbor_writer.py (Abhishek Kantharia)
 def write_text_lf(path: Path, text: str) -> None
 def render_dockerfile(base_commit: str, *, pytest_pin: str | None = None) -> str   # pin defaults to settings.pytest_pin
 def render_task_toml(task_id: str, *, axis: str, difficulty: str, base_commit: str) -> str
@@ -397,7 +397,7 @@ def validate_package(task_dir: Path, *, base_commit: str | None = None,
                      apply_check_repo: Path | None = None) -> None    # clean checkout -> git apply --check
                                                                         # raises LeakageDetected / ScopeViolation (all issues in .issues)
 
-# harbor_runner.py (Abhishek)
+# harbor_runner.py (Abhishek Kantharia)
 def validate_task(task_dir: Path, run_id: str,
                   modes: tuple[ValidationMode, ...] = ("harbor_nop", "harbor_oracle")) -> list[ValidationOutcome]
 #   out: <artifacts>/harbor_runs/<run_id>/<task_id>/<mode>/   evidence: <artifacts>/validation_evidence/<task_id>/<mode>/
@@ -410,10 +410,10 @@ def run_single_harbor(task_dir: Path, *, mode: ValidationMode, out_dir: Path, ev
 #   reused by mutation_tester (mode="mutant", agent=oracle); task_dir name must equal the task_id
 def is_accepted(mode: ValidationMode, summary: VerifierSummary | None, exception_free: bool) -> bool
 
-# mutation_tester.py (Abhishek, P1)
+# mutation_tester.py (Abhishek Kantharia, P1)
 def run_mutations(task_dir: Path, run_id: str, max_mutants: int = 3) -> list[ValidationOutcome]
 
-# pipeline.py (Mrityunjay)
+# pipeline.py (Abhishek Kantharia)
 def run_pipeline(cfg: RunConfig, on_event: Callable[[RunEvent], None] | None = None) -> RunResult
 def validate_existing(tasks_dir: Path, on_event: ... = None) -> list[ValidationOutcome]   # judge path B
 ```
@@ -457,7 +457,7 @@ Error body for all non-2xx: `{"error": {"type": "<ExceptionClass>", "message": "
 9. **Determinism:** temperature 0, sorted JSON output, stable ordering of tasks, recorded LLM I/O.
 10. **Scratch Git operations** (`worktree add/remove`, `checkout`, `clean`) are allowed **only** inside `.cache/` and `_tmp_*` — never on the project repo.
 
-### 6.1 `pyproject.toml` essentials (Abhishek)
+### 6.1 `pyproject.toml` essentials (Abhishek Kantharia)
 ```toml
 [project]
 name = "innodata-task-factory"

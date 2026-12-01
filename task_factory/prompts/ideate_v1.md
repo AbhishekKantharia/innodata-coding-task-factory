@@ -1,5 +1,5 @@
 <!--
-Prompt: ideate_v1 (feature blueprint ideation). Owner: Alok Tiwari.
+Prompt: ideate_v1 (feature blueprint ideation). Owner: Abhishek Kantharia.
 Used by task_factory/variation_engine.py via llm_client.load_prompt("ideate_v1").
 Placeholders (single-pass, all required): {{total_count}} {{axis_plan}} {{symbol_index}}
 {{upstream_features}} {{avoid_list}}. Changing this text changes LLM cache keys: bump the

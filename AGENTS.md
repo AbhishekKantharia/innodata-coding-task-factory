@@ -33,7 +33,7 @@ Before editing any file or running implementation commands, every agent **MUST**
    - Always check [`docs/TASK_INTERFACE.md`](docs/TASK_INTERFACE.md) and [`docs/architecture.md`](docs/architecture.md) — these are **authoritative** for Harbor contracts, validation reward formulas, and system boundaries.
    - Check [`docs/IMPLEMENTATION.md`](docs/IMPLEMENTATION.md) for Python schemas (§4.1), env vars (§4.2), **module function signatures (§4.4)**, API payloads (§5), and file ownership (§2).
    - Check the ADR table (`architecture.md` §14) before proposing a design change, and [`docs/day-wise-plan.md`](docs/day-wise-plan.md) for today's assigned deliverable.
-   - Items marked **[VERIFY]** in `TASK_INTERFACE.md` are unconfirmed Harbor behaviour — do not build on them as fact; ask  for the verified result.
+   - Items marked **[VERIFY]** in `TASK_INTERFACE.md` are unconfirmed Harbor behaviour — do not build on them as fact; ask Abhishek Kantharia for the verified result.
    - Check [`docs/MVP_FEATURES.md`](docs/MVP_FEATURES.md) vs [`docs/goodtohave.md`](docs/goodtohave.md) before starting P1/P2 work.
 3. **Never silently change** an agreed schema, API route, enum slug, Harbor file layout, or architecture boundary.
 4. **Report conflicts or missing requirements immediately** to the developer instead of guessing or inventing unapproved workarounds.
@@ -89,20 +89,20 @@ Follow these 10 steps in order for every assigned task:
 
 | Member | Role | Strictly Owned Paths |
 | :--- | :--- | :--- |
-| **Abhishek** *(Leader)* | Architecture, Contracts, Harbor Infra, DB/Config, Testing, DevOps, Integration | `AGENTS.md`, `README.md`, `docs/*`, `.gitattributes`, `.gitignore`, `.env.example`, `pyproject.toml`, `docker-compose.yml`, `.github/*`, `task_factory/__init__.py`, `task_factory/config.py`, `task_factory/schemas.py`, `task_factory/errors.py`, `task_factory/harbor_writer.py`, `task_factory/templates/harbor/*`, `task_factory/harbor_runner.py`, `task_factory/mutation_tester.py`, `tests/conftest.py`, `tests/fixtures/*`, `artifacts/*` |
-| **Abhishek** | AI Task Generation & Prompt Engineering | `task_factory/llm_client.py`, `task_factory/prompts/*`, `task_factory/repo_analyzer.py`, `task_factory/variation_engine.py`, `task_factory/synthesizer.py` (plus their `tests/test_<module>.py`) |
-| **Abhishek** | Backend Orchestration & Sandbox Execution | `task_factory/__main__.py`, `task_factory/cli.py`, `task_factory/pipeline.py`, `task_factory/sandbox_precheck.py`, `backend/*` (plus their `tests/test_<module>.py` / `tests/test_backend_*.py`) |
-| **Abhishek** | Frontend Control Room | `frontend/*` |
+| **Abhishek Kantharia** *(Leader)* | Architecture, Contracts, Harbor Infra, DB/Config, Testing, DevOps, Integration | `AGENTS.md`, `README.md`, `docs/*`, `.gitattributes`, `.gitignore`, `.env.example`, `pyproject.toml`, `docker-compose.yml`, `.github/*`, `task_factory/__init__.py`, `task_factory/config.py`, `task_factory/schemas.py`, `task_factory/errors.py`, `task_factory/harbor_writer.py`, `task_factory/templates/harbor/*`, `task_factory/harbor_runner.py`, `task_factory/mutation_tester.py`, `tests/conftest.py`, `tests/fixtures/*`, `artifacts/*` |
+| **Abhishek Kantharia** | AI Task Generation & Prompt Engineering | `task_factory/llm_client.py`, `task_factory/prompts/*`, `task_factory/repo_analyzer.py`, `task_factory/variation_engine.py`, `task_factory/synthesizer.py` (plus their `tests/test_<module>.py`) |
+| **Abhishek Kantharia** | Backend Orchestration & Sandbox Execution | `task_factory/__main__.py`, `task_factory/cli.py`, `task_factory/pipeline.py`, `task_factory/sandbox_precheck.py`, `backend/*` (plus their `tests/test_<module>.py` / `tests/test_backend_*.py`) |
+| **Abhishek Kantharia** | Frontend Control Room | `frontend/*` |
 
 ### Coordination Rules
 1. **Strict Path Isolation:** Agents must **not** edit files outside their assigned developer's ownership without explicit cross-member coordination and approval.
-2. **Shared Contract Freeze:** Only  modifies `task_factory/schemas.py`, `task_factory/config.py`, or `docs/TASK_INTERFACE.md`, and changes must be announced to the team immediately before dependent modules update.
+2. **Shared Contract Freeze:** Only Abhishek Kantharia modifies `task_factory/schemas.py`, `task_factory/config.py`, or `docs/TASK_INTERFACE.md`, and changes must be announced to the team immediately before dependent modules update.
 3. **No Duplicate Implementations:** Before creating any helper (Git worktrees, LLM calls, diff parsing, API types), inspect `task_factory/` and `IMPLEMENTATION.md` to reuse existing functions.
 4. **Respect In-Progress Work:** Never modify, rebase, or "clean up" another member's branch or unfinished files, and never introduce incompatible libraries into `pyproject.toml` or `frontend/package.json` without coordinator approval.
 5. **No Unrequested Refactoring:** Do not rename symbols, reformat untouched files, or refactor modules outside your task.
 6. **Branch & Integration Workflow:**
    - Branching model: `docs` $\rightarrow$ `main` $\rightarrow$ `dev` $\rightarrow$ `feat/<member>-<topic>`.
-   - Cut short-lived feature branches from `dev` (`feat/-...`, `feat/-...`, `feat/-...`, `feat/-...`).
+   - Cut short-lived feature branches from `dev` (`feat/abhishek-harbor`, `feat/abhishek-llm`, `feat/abhishek-backend`, `feat/abhishek-frontend`).
    - Merge into `dev` via reviewed PRs after local tests/CI pass; merge `dev` $\rightarrow$ `main` only at stable team milestones.
 
 ---
