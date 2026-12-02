@@ -31,55 +31,62 @@ _BOOTSTRAPPED = False
 
 
 def ensure_initial_seed(db: Session) -> None:
-    """Idempotently ensure demo user, 368+ challenges, assessments, and videos exist."""
-    demo = db.query(User).filter(User.email == "developer@codingtaskfactory.io").first()
-    if not demo:
+    """Idempotently ensure demo user, 368+ challenges, assessments, and videos exist.
+
+    Never raises: every step is wrapped so a bootstrap failure can never break a
+    live request (important on ephemeral serverless filesystems).
+    """
+    try:
+        demo = db.query(User).filter(User.email == "developer@codingtaskfactory.io").first()
+        if not demo:
+            try:
+                demo = User(
+                    id="user-demo-alex",
+                    email="developer@codingtaskfactory.io",
+                    hashed_password=auth.hash_pw("Developer@2026!"),
+                    full_name="Alex Chen",
+                    role="Senior Full Stack & ML Engineer",
+                    experience="Advanced",
+                    preferred_languages=["Python", "TypeScript", "C++"],
+                    goals=["Practice algorithms", "Prepare for interviews", "Master Machine Learning"],
+                    avatar_url="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
+                    points=2450,
+                    streak=12,
+                    solved_count=28,
+                    has_completed_onboarding=True,
+                )
+                db.add(demo)
+                db.commit()
+            except IntegrityError:
+                db.rollback()
+
+        # Fast-path: avoid re-seeding 368 rows on every cold worker once DB is already populated
+        if db.query(Challenge.id).count() >= 360:
+            return
+
         try:
-            demo = User(
-                id="user-demo-alex",
-                email="developer@codingtaskfactory.io",
-                hashed_password=auth.hash_pw("Developer@2026!"),
-                full_name="Alex Chen",
-                role="Senior Full Stack & ML Engineer",
-                experience="Advanced",
-                preferred_languages=["Python", "TypeScript", "C++"],
-                goals=["Practice algorithms", "Prepare for interviews", "Master Machine Learning"],
-                avatar_url="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
-                points=2450,
-                streak=12,
-                solved_count=28,
-                has_completed_onboarding=True,
-            )
-            db.add(demo)
-            db.commit()
+            challenges.seed_initial_challenges(db)
         except IntegrityError:
             db.rollback()
-
-    # Fast-path: avoid re-seeding 368 rows on every cold worker once DB is already populated
-    if db.query(Challenge.id).count() >= 360:
-        return
-
-    try:
-        challenges.seed_initial_challenges(db)
-    except IntegrityError:
-        db.rollback()
-    try:
-        assessments.seed_assessments(db)
-    except IntegrityError:
-        db.rollback()
-    try:
-        videos.seed_videos(db)
-    except IntegrityError:
+        try:
+            assessments.seed_assessments(db)
+        except IntegrityError:
+            db.rollback()
+        try:
+            videos.seed_videos(db)
+        except IntegrityError:
+            db.rollback()
+    except Exception:  # noqa: BLE001 - bootstrap must never break live traffic
         db.rollback()
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    global _BOOTSTRAPPED
     db = SessionLocal()
     try:
         ensure_initial_seed(db)
-        _BOOTSTRAPPED = True
+    except Exception:  # noqa: BLE001 - bootstrap must never break live traffic
+        db.rollback()
     finally:
         db.close()
     yield
@@ -97,14 +104,19 @@ app = FastAPI(
 async def _ensure_serverless_bootstrap(request: Request, call_next):
     global _BOOTSTRAPPED
     if not _BOOTSTRAPPED:
-        Base.metadata.create_all(bind=engine)
-        ensure_schema_migrations(engine)
-        db = SessionLocal()
         try:
-            ensure_initial_seed(db)
-            _BOOTSTRAPPED = True
-        finally:
-            db.close()
+            Base.metadata.create_all(bind=engine)
+            ensure_schema_migrations(engine)
+            db = SessionLocal()
+            try:
+                ensure_initial_seed(db)
+                _BOOTSTRAPPED = True
+            except Exception:  # noqa: BLE001 - never break live traffic on bootstrap failure
+                db.rollback()
+            finally:
+                db.close()
+        except Exception:  # noqa: BLE001 - DB/engine issues must not 500 live requests
+            pass
     return await call_next(request)
 
 
