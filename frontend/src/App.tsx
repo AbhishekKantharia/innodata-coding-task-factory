@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import PipelineRunner from './features/pipeline/PipelineRunner'
 import VariationsTable from './features/variations/VariationsTable'
 import TaskInspector from './features/task-inspector/TaskInspector'
@@ -56,8 +57,10 @@ function App() {
 }
 
   return (
-    <div className="min-h-screen bg-[#080d18] text-slate-100">
-      <div className="flex min-h-screen">
+    <>
+      <Analytics />
+      <div className="min-h-screen bg-[#080d18] text-slate-100">
+        <div className="flex min-h-screen">
 
         {/* Sidebar */}
         <aside className="hidden w-[260px] shrink-0 border-r border-white/[0.07] bg-[#0c1322] lg:flex lg:flex-col">
@@ -214,8 +217,9 @@ function App() {
             </footer>
           </div>
         </main>
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 
