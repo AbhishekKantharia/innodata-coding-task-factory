@@ -21,14 +21,6 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/index.py"
-    },
-    {
-      "source": "/assets/(.*)",
-      "destination": "/frontend/dist/assets/$1"
-    },
-    {
-      "source": "/((?!api/|replica-api/).*)",
-      "destination": "/frontend/dist/index.html"
     }
   ]
 }
