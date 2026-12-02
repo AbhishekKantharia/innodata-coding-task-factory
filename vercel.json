@@ -1,28 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "cd frontend && npm ci && npm run build",
-  "outputDirectory": "frontend/dist",
   "functions": {
-    "api/index.py": {
-      "includeFiles": "{backend/**,task_factory/**,tests/fixtures/sample_task/**,tests/fixtures/harbor_output/**,artifacts/**}"
-    },
-    "api/replica.py": {
-      "maxDuration": 30,
-      "includeFiles": "replica/**"
-    }
+    "api.py": {}
   },
   "rewrites": [
     {
-      "source": "/replica-api/(.*)",
-      "destination": "/api/replica.py"
-    },
-    {
       "source": "/api/(.*)",
-      "destination": "/api/index.py"
-    },
-    {
-      "source": "/((?!api/|replica-api/).*)",
-      "destination": "/index.html"
+      "destination": "/api.py"
     }
   ]
 }
