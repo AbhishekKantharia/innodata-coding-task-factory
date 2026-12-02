@@ -9,6 +9,10 @@
   },
   "rewrites": [
     {
+      "source": "/replica-api/(.*)",
+      "destination": "https://coding-task-factory.vercel.app/api/$1"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index.py"
     },

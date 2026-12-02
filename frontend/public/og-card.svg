@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#141415" />
+  <rect x="32" y="32" width="1136" height="566" rx="16" fill="#19191b" stroke="#2c2c30" stroke-width="1.5" />
+
+  <g transform="translate(88, 128) scale(2.4)">
+    <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#222225" stroke="#3a3a40" stroke-width="1.25" />
+    <path d="M12.5 11L7.5 16L12.5 21" stroke="#ededed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M19.5 11L24.5 16L19.5 21" stroke="#ededed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="17.2" y1="9.5" x2="14.8" y2="22.5" stroke="#e5a00d" stroke-width="1.8" stroke-linecap="round" />
+  </g>
+
+  <text x="192" y="158" fill="#a1a1a6" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="18" font-weight="500">Coding Task Factory</text>
+  <text x="88" y="274" fill="#ededed" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="500">Multi-language coding bench</text>
+  <text x="88" y="338" fill="#a1a1a6" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="400">368+ tasks · Sandboxed execution · Verified SHA-256 PDFs</text>
+
+  <g transform="translate(88, 412)" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="18" font-weight="500">
+    <rect x="0" y="0" width="236" height="54" rx="8" fill="#222225" stroke="#343438" stroke-width="1" />
+    <text x="118" y="33" text-anchor="middle" fill="#ededed">368+ Challenges</text>
+
+    <rect x="256" y="0" width="244" height="54" rx="8" fill="#222225" stroke="#343438" stroke-width="1" />
+    <text x="378" y="33" text-anchor="middle" fill="#ededed">PY · JS · TS · C++</text>
+
+    <rect x="520" y="0" width="236" height="54" rx="8" fill="#222225" stroke="#343438" stroke-width="1" />
+    <text x="638" y="33" text-anchor="middle" fill="#4cc38a">[PASS] Verified</text>
+
+    <rect x="776" y="0" width="248" height="54" rx="8" fill="#222225" stroke="#e5a00d" stroke-width="1" />
+    <text x="900" y="33" text-anchor="middle" fill="#e5a00d">SHA-256 PDF</text>
+  </g>
+
+  <text x="88" y="540" fill="#85858b" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="16">codingtaskfactory.io · Python 3, Node.js, TypeScript, C++20</text>
+</svg>
