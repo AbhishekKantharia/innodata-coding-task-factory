@@ -1,0 +1,476 @@
+{
+  "user": {
+    "id": "user-demo-alex",
+    "email": "developer@codingtaskfactory.io",
+    "full_name": "Alex Chen",
+    "role": "Senior Full Stack & ML Engineer",
+    "experience": "Advanced",
+    "preferred_languages": [
+      "Python",
+      "TypeScript",
+      "C++"
+    ],
+    "goals": [
+      "Practice algorithms",
+      "Prepare for interviews",
+      "Master Machine Learning"
+    ],
+    "avatar_url": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
+    "points": 2555,
+    "streak": 13,
+    "solved_count": 29,
+    "has_completed_onboarding": true,
+    "created_at": "2026-11-25T06:37:55.142162"
+  },
+  "submissions": [
+    {
+      "id": "8cbbddc0-2f00-4047-9abf-936805da799e",
+      "user_id": "user-demo-alex",
+      "challenge_id": "c2-lru-cache",
+      "challenge_title": "LRU Cache Design",
+      "language": "python",
+      "code": "import sys\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    if not lines:\n        sys.exit(0)\n    cap = int(lines[0].strip())\n    lru = LRUCache(cap)\n    outputs = []\n    for line in lines[1:]:\n        parts = line.strip().split()\n        if not parts:\n            continue\n        if parts[0] == \"put\":\n            lru.put(int(parts[1]), int(parts[2]))\n        elif parts[0] == \"get\":\n            outputs.append(str(lru.get(int(parts[1]))))\n    print(\" \".join(outputs))\n",
+      "status": "Accepted",
+      "runtime_ms": 18,
+      "memory_mb": 14.9,
+      "score": 100,
+      "test_cases_passed": 3,
+      "total_test_cases": 3,
+      "test_results": [
+        {
+          "test_case_index": 1,
+          "input": "2\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+          "expected_output": "1 -1 -1 3 4",
+          "actual_output": "1 -1 -1 3 4",
+          "passed": true,
+          "runtime_ms": 20,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 2,
+          "input": "1\nput 1 10\nget 1\nput 2 20\nget 1\nget 2",
+          "expected_output": "10 -1 20",
+          "actual_output": "10 -1 20",
+          "passed": true,
+          "runtime_ms": 17,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 3,
+          "input": "[Hidden Test Case]",
+          "expected_output": "[Hidden Test Case]",
+          "actual_output": "[Passed Hidden]",
+          "passed": true,
+          "runtime_ms": 18,
+          "is_hidden": true,
+          "error": null
+        }
+      ],
+      "ai_feedback": {
+        "overall_score": 92,
+        "summary": "Clean python solution (33 active lines) passing all test vectors in 18ms with estimated O(N) time and O(N) space complexity.",
+        "time_complexity": "O(N)",
+        "space_complexity": "O(N)",
+        "cleanliness_score": 89,
+        "efficiency_score": 96,
+        "highlights": [
+          "Leverages hash-backed constant-time lookup structures.",
+          "Includes defensive boundary checks for empty or edge-case inputs.",
+          "Avoids quadratic nested iteration, maintaining O(N) scaling."
+        ],
+        "suggestions": [
+          "Add brief docstrings or inline invariant comments to improve maintainability during code reviews."
+        ],
+        "security_assessment": "Isolated subprocess execution verified. No unsafe system calls or unbounded allocations detected."
+      },
+      "created_at": "2026-11-27T13:49:26.891899"
+    },
+    {
+      "id": "39bb91dd-5151-426c-a767-d38b4b83b498",
+      "user_id": "user-demo-alex",
+      "challenge_id": "c2-lru-cache",
+      "challenge_title": "LRU Cache Design",
+      "language": "python",
+      "code": "import sys\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    if not lines:\n        sys.exit(0)\n    cap = int(lines[0].strip())\n    lru = LRUCache(cap)\n    outputs = []\n    for line in lines[1:]:\n        parts = line.strip().split()\n        if not parts:\n            continue\n        if parts[0] == \"put\":\n            lru.put(int(parts[1]), int(parts[2]))\n        elif parts[0] == \"get\":\n            outputs.append(str(lru.get(int(parts[1]))))\n    print(\" \".join(outputs))\n",
+      "status": "Accepted",
+      "runtime_ms": 17,
+      "memory_mb": 14.8,
+      "score": 100,
+      "test_cases_passed": 3,
+      "total_test_cases": 3,
+      "test_results": [
+        {
+          "test_case_index": 1,
+          "input": "2\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+          "expected_output": "1 -1 -1 3 4",
+          "actual_output": "1 -1 -1 3 4",
+          "passed": true,
+          "runtime_ms": 19,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 2,
+          "input": "1\nput 1 10\nget 1\nput 2 20\nget 1\nget 2",
+          "expected_output": "10 -1 20",
+          "actual_output": "10 -1 20",
+          "passed": true,
+          "runtime_ms": 17,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 3,
+          "input": "[Hidden Test Case]",
+          "expected_output": "[Hidden Test Case]",
+          "actual_output": "[Passed Hidden]",
+          "passed": true,
+          "runtime_ms": 17,
+          "is_hidden": true,
+          "error": null
+        }
+      ],
+      "ai_feedback": {
+        "overall_score": 92,
+        "summary": "Clean python solution (33 active lines) passing all test vectors in 17ms with estimated O(N) time and O(N) space complexity.",
+        "time_complexity": "O(N)",
+        "space_complexity": "O(N)",
+        "cleanliness_score": 89,
+        "efficiency_score": 96,
+        "highlights": [
+          "Leverages hash-backed constant-time lookup structures.",
+          "Includes defensive boundary checks for empty or edge-case inputs.",
+          "Avoids quadratic nested iteration, maintaining O(N) scaling."
+        ],
+        "suggestions": [
+          "Add brief docstrings or inline invariant comments to improve maintainability during code reviews."
+        ],
+        "security_assessment": "Isolated subprocess execution verified. No unsafe system calls or unbounded allocations detected."
+      },
+      "created_at": "2026-11-27T13:48:57.983884"
+    },
+    {
+      "id": "992a737b-93a2-440c-b93e-17da22c9b2ec",
+      "user_id": "user-demo-alex",
+      "challenge_id": "c2-lru-cache",
+      "challenge_title": "LRU Cache Design",
+      "language": "python",
+      "code": "import sys\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    if not lines:\n        sys.exit(0)\n    cap = int(lines[0].strip())\n    lru = LRUCache(cap)\n    outputs = []\n    for line in lines[1:]:\n        parts = line.strip().split()\n        if not parts:\n            continue\n        if parts[0] == \"put\":\n            lru.put(int(parts[1]), int(parts[2]))\n        elif parts[0] == \"get\":\n            outputs.append(str(lru.get(int(parts[1]))))\n    print(\" \".join(outputs))\n",
+      "status": "Accepted",
+      "runtime_ms": 17,
+      "memory_mb": 14.8,
+      "score": 100,
+      "test_cases_passed": 3,
+      "total_test_cases": 3,
+      "test_results": [
+        {
+          "test_case_index": 1,
+          "input": "2\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+          "expected_output": "1 -1 -1 3 4",
+          "actual_output": "1 -1 -1 3 4",
+          "passed": true,
+          "runtime_ms": 17,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 2,
+          "input": "1\nput 1 10\nget 1\nput 2 20\nget 1\nget 2",
+          "expected_output": "10 -1 20",
+          "actual_output": "10 -1 20",
+          "passed": true,
+          "runtime_ms": 17,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 3,
+          "input": "[Hidden Test Case]",
+          "expected_output": "[Hidden Test Case]",
+          "actual_output": "[Passed Hidden]",
+          "passed": true,
+          "runtime_ms": 17,
+          "is_hidden": true,
+          "error": null
+        }
+      ],
+      "ai_feedback": {
+        "overall_score": 92,
+        "summary": "Clean python solution (33 active lines) passing all test vectors in 17ms with estimated O(N) time and O(N) space complexity.",
+        "time_complexity": "O(N)",
+        "space_complexity": "O(N)",
+        "cleanliness_score": 89,
+        "efficiency_score": 96,
+        "highlights": [
+          "Leverages hash-backed constant-time lookup structures.",
+          "Includes defensive boundary checks for empty or edge-case inputs.",
+          "Avoids quadratic nested iteration, maintaining O(N) scaling."
+        ],
+        "suggestions": [
+          "Add brief docstrings or inline invariant comments to improve maintainability during code reviews."
+        ],
+        "security_assessment": "Isolated subprocess execution verified. No unsafe system calls or unbounded allocations detected."
+      },
+      "created_at": "2026-11-27T13:41:39.242942"
+    },
+    {
+      "id": "aa0e633c-5776-4c44-976b-1bdb73d8a870",
+      "user_id": "user-demo-alex",
+      "challenge_id": "c2-lru-cache",
+      "challenge_title": "LRU Cache Design",
+      "language": "python",
+      "code": "import sys\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    if not lines:\n        sys.exit(0)\n    cap = int(lines[0].strip())\n    lru = LRUCache(cap)\n    outputs = []\n    for line in lines[1:]:\n        parts = line.strip().split()\n        if not parts:\n            continue\n        if parts[0] == \"put\":\n            lru.put(int(parts[1]), int(parts[2]))\n        elif parts[0] == \"get\":\n            outputs.append(str(lru.get(int(parts[1]))))\n    print(\" \".join(outputs))\n",
+      "status": "Accepted",
+      "runtime_ms": 18,
+      "memory_mb": 14.9,
+      "score": 100,
+      "test_cases_passed": 3,
+      "total_test_cases": 3,
+      "test_results": [
+        {
+          "test_case_index": 1,
+          "input": "2\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+          "expected_output": "1 -1 -1 3 4",
+          "actual_output": "1 -1 -1 3 4",
+          "passed": true,
+          "runtime_ms": 15,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 2,
+          "input": "1\nput 1 10\nget 1\nput 2 20\nget 1\nget 2",
+          "expected_output": "10 -1 20",
+          "actual_output": "10 -1 20",
+          "passed": true,
+          "runtime_ms": 18,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 3,
+          "input": "[Hidden Test Case]",
+          "expected_output": "[Hidden Test Case]",
+          "actual_output": "[Passed Hidden]",
+          "passed": true,
+          "runtime_ms": 22,
+          "is_hidden": true,
+          "error": null
+        }
+      ],
+      "ai_feedback": {
+        "overall_score": 92,
+        "summary": "Clean python solution (33 active lines) passing all test vectors in 18ms with estimated O(N) time and O(N) space complexity.",
+        "time_complexity": "O(N)",
+        "space_complexity": "O(N)",
+        "cleanliness_score": 89,
+        "efficiency_score": 96,
+        "highlights": [
+          "Leverages hash-backed constant-time lookup structures.",
+          "Includes defensive boundary checks for empty or edge-case inputs.",
+          "Avoids quadratic nested iteration, maintaining O(N) scaling."
+        ],
+        "suggestions": [
+          "Add brief docstrings or inline invariant comments to improve maintainability during code reviews."
+        ],
+        "security_assessment": "Isolated subprocess execution verified. No unsafe system calls or unbounded allocations detected."
+      },
+      "created_at": "2026-11-27T13:39:28.249454"
+    },
+    {
+      "id": "94dffb96-940f-4042-a976-7e78f34b02ae",
+      "user_id": "user-demo-alex",
+      "challenge_id": "c2-lru-cache",
+      "challenge_title": "LRU Cache Design",
+      "language": "python",
+      "code": "import sys\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    if not lines:\n        sys.exit(0)\n    cap = int(lines[0].strip())\n    lru = LRUCache(cap)\n    outputs = []\n    for line in lines[1:]:\n        parts = line.strip().split()\n        if not parts:\n            continue\n        if parts[0] == \"put\":\n            lru.put(int(parts[1]), int(parts[2]))\n        elif parts[0] == \"get\":\n            outputs.append(str(lru.get(int(parts[1]))))\n    print(\" \".join(outputs))\n",
+      "status": "Accepted",
+      "runtime_ms": 17,
+      "memory_mb": 14.8,
+      "score": 100,
+      "test_cases_passed": 3,
+      "total_test_cases": 3,
+      "test_results": [
+        {
+          "test_case_index": 1,
+          "input": "2\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+          "expected_output": "1 -1 -1 3 4",
+          "actual_output": "1 -1 -1 3 4",
+          "passed": true,
+          "runtime_ms": 20,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 2,
+          "input": "1\nput 1 10\nget 1\nput 2 20\nget 1\nget 2",
+          "expected_output": "10 -1 20",
+          "actual_output": "10 -1 20",
+          "passed": true,
+          "runtime_ms": 17,
+          "is_hidden": false,
+          "error": null
+        },
+        {
+          "test_case_index": 3,
+          "input": "[Hidden Test Case]",
+          "expected_output": "[Hidden Test Case]",
+          "actual_output": "[Passed Hidden]",
+          "passed": true,
+          "runtime_ms": 16,
+          "is_hidden": true,
+          "error": null
+        }
+      ],
+      "ai_feedback": {
+        "overall_score": 92,
+        "summary": "Clean python solution (33 active lines) passing all test vectors in 17ms with estimated O(N) time and O(N) space complexity.",
+        "time_complexity": "O(N)",
+        "space_complexity": "O(N)",
+        "cleanliness_score": 89,
+        "efficiency_score": 96,
+        "highlights": [
+          "Leverages hash-backed constant-time lookup structures.",
+          "Includes defensive boundary checks for empty or edge-case inputs.",
+          "Avoids quadratic nested iteration, maintaining O(N) scaling."
+        ],
+        "suggestions": [
+          "Add brief docstrings or inline invariant comments to improve maintainability during code reviews."
+        ],
+        "security_assessment": "Isolated subprocess execution verified. No unsafe system calls or unbounded allocations detected."
+      },
+      "created_at": "2026-11-27T13:27:22.601044"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "094fcea2-7319-4b66-82c0-e970de20fd84",
+      "user_id": "user-demo-alex",
+      "title": "AI-Assisted Autonomous Code Engineering",
+      "recipient_name": "Alex Chen",
+      "issue_date": "2026-11-13T13:25:30.287478",
+      "credential_id": "CTF-51D5DAB1",
+      "badge_icon": "Sparkles",
+      "category": "Applied AI Engineering",
+      "grade": "Certified Expert (97%)",
+      "issuer_name": "Coding Task Factory Academy",
+      "signatory_name": "Dr. Aris Thorne",
+      "signatory_title": "Chief Curriculum Architect",
+      "score_percent": 97,
+      "skills_verified": [
+        "ML Foundations",
+        "Vector Search & RAG",
+        "Gradient Optimization",
+        "AI Code Auditing",
+        "Evaluation Harnesses"
+      ],
+      "challenges_completed": 24,
+      "completion_hours": 22,
+      "summary": "Awarded for demonstrating verified proficiency in Applied AI Engineering, achieving a 97% standing across 24+ automated test-suite challenges and 22 hours of intensive coding labs.",
+      "credential_hash": "87b3b50b8cdf879a602eb18700a1fc65bde6d465a38c31dc46fd6930322885d4"
+    },
+    {
+      "id": "634808e4-ddef-4e0c-9e3b-9c36d09e06ce",
+      "user_id": "user-demo-alex",
+      "title": "Full-Stack System Architecture & Coding",
+      "recipient_name": "Alex Chen",
+      "issue_date": "2026-11-13T13:25:30.287350",
+      "credential_id": "CTF-E0C6DC21",
+      "badge_icon": "CheckCircle2",
+      "category": "Enterprise Software Engineering",
+      "grade": "High Honors (95%)",
+      "issuer_name": "Coding Task Factory Academy",
+      "signatory_name": "Dr. Aris Thorne",
+      "signatory_title": "Chief Curriculum Architect",
+      "score_percent": 95,
+      "skills_verified": [
+        "Concurrent Systems",
+        "API Architecture",
+        "Memory Efficiency",
+        "Distributed Patterns",
+        "Clean TypeScript & Python"
+      ],
+      "challenges_completed": 28,
+      "completion_hours": 28,
+      "summary": "Awarded for demonstrating verified proficiency in Enterprise Software Engineering, achieving a 95% standing across 28+ automated test-suite challenges and 28 hours of intensive coding labs.",
+      "credential_hash": "6492020f34c2328eb2de96cbcfdba3ad9904490df529b5e7737893e962d2c41a"
+    },
+    {
+      "id": "fb278c80-6fd0-4ba5-83f8-4513589a8c2f",
+      "user_id": "user-demo-alex",
+      "title": "Mastery of Algorithmic Problem Solving",
+      "recipient_name": "Alex Chen",
+      "issue_date": "2026-11-13T13:25:30.287024",
+      "credential_id": "CTF-379207B3",
+      "badge_icon": "Award",
+      "category": "Data Structures & Algorithms",
+      "grade": "Distinction (98%)",
+      "issuer_name": "Coding Task Factory Academy",
+      "signatory_name": "Dr. Aris Thorne",
+      "signatory_title": "Chief Curriculum Architect",
+      "score_percent": 98,
+      "skills_verified": [
+        "Dynamic Programming",
+        "Graph Traversal",
+        "Hash Maps & Trees",
+        "Asymptotic Complexity",
+        "Sliding Window"
+      ],
+      "challenges_completed": 42,
+      "completion_hours": 36,
+      "summary": "Awarded for demonstrating verified proficiency in Data Structures & Algorithms, achieving a 98% standing across 42+ automated test-suite challenges and 36 hours of intensive coding labs.",
+      "credential_hash": "29afc00b04ac7e664246b41d5ef83ad477a82b1a2173fec9247d5ed3f9f21313"
+    }
+  ],
+  "courses": {
+    "ml": {
+      "completed_lessons": [
+        "ml-001"
+      ],
+      "lesson_notes": {},
+      "quiz_results": {},
+      "practice_quiz_best_score": 0,
+      "final_exam_score": null,
+      "final_exam_passed": false,
+      "final_exam_violations": 0
+    },
+    "dl": {
+      "completed_lessons": [],
+      "lesson_notes": {},
+      "quiz_results": {},
+      "practice_quiz_best_score": 0,
+      "final_exam_score": null,
+      "final_exam_passed": false,
+      "final_exam_violations": 0
+    },
+    "ds": {
+      "completed_lessons": [],
+      "lesson_notes": {},
+      "quiz_results": {},
+      "practice_quiz_best_score": 0,
+      "final_exam_score": null,
+      "final_exam_passed": false,
+      "final_exam_violations": 0
+    },
+    "biz": {
+      "completed_lessons": [],
+      "lesson_notes": {},
+      "quiz_results": {},
+      "practice_quiz_best_score": 0,
+      "final_exam_score": null,
+      "final_exam_passed": false,
+      "final_exam_violations": 0
+    },
+    "agentic": {
+      "completed_lessons": [],
+      "lesson_notes": {},
+      "quiz_results": {},
+      "practice_quiz_best_score": 0,
+      "final_exam_score": null,
+      "final_exam_passed": false,
+      "final_exam_violations": 0
+    }
+  }
+}

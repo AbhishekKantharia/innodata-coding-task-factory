@@ -2,7 +2,10 @@
 
 The API is the upstream Coding Task Factory backend vendored under
 ``replica/backend``. It owns its own SQLite database, which is created and
-seeded (368 challenges, assessments, videos) on first boot.
+seeded (368 challenges, assessments, videos) on first boot. The public demo
+account's live state (profile counters, submissions, certificates, course
+progress) is applied from ``replica/seed_data/demo_state.json`` while that
+account is still pristine.
 
 Usage:
     python replica/run.py
@@ -15,7 +18,8 @@ import os
 import pathlib
 import sys
 
-BACKEND_DIR = pathlib.Path(__file__).resolve().parent / "backend"
+HERE = pathlib.Path(__file__).resolve().parent
+BACKEND_DIR = HERE / "backend"
 DB_PATH = BACKEND_DIR / "coding_task_factory.db"
 
 # Keep the SQLite file next to the vendored backend regardless of the caller's
@@ -28,16 +32,31 @@ os.environ.setdefault(
     "http://localhost:5174,http://127.0.0.1:5174",
 )
 
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
+for path in (str(HERE), str(BACKEND_DIR)):
+    if path not in sys.path:
+        sys.path.insert(0, path)
 
 import uvicorn  # noqa: E402
 
+from app.database import SessionLocal  # noqa: E402
+from app.main import app, ensure_initial_seed  # noqa: E402
+from demo_state import apply_demo_state  # noqa: E402
+
+
+def bootstrap() -> None:
+    db = SessionLocal()
+    try:
+        ensure_initial_seed(db)
+        apply_demo_state(db)
+    finally:
+        db.close()
+
+
 if __name__ == "__main__":
+    bootstrap()
     uvicorn.run(
-        "app.main:app",
+        app,
         host=os.environ.get("REPLICA_HOST", "127.0.0.1"),
         port=int(os.environ.get("REPLICA_PORT", "8001")),
-        app_dir=str(BACKEND_DIR),
         reload=False,
     )

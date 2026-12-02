@@ -8,16 +8,22 @@ Coding Task Factory FastAPI app and rewrites the incoming path back to the
 
 from __future__ import annotations
 
+import logging
 import sys
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BACKEND_DIR = REPO_ROOT / "replica" / "backend"
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
+for path in (str(REPO_ROOT / "replica"), str(BACKEND_DIR)):
+    if path not in sys.path:
+        sys.path.insert(0, path)
 
+from app.database import SessionLocal  # noqa: E402
 from app.main import app as replica_app  # noqa: E402
+from demo_state import apply_demo_state  # noqa: E402
+
+logger = logging.getLogger("replica")
 
 PREFIX = "/replica-api"
 TARGET = "/api"
@@ -48,6 +54,27 @@ class MapPrefix:
         await self.app(scope, receive, send)
 
 
-app = MapPrefix(replica_app)
+class BootstrapDemoState:
+    """Apply the captured live demo state before the first request is served."""
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+        self.done = False
+
+    async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if not self.done and scope.get("type") in {"http", "websocket"}:
+            self.done = True
+            db = SessionLocal()
+            try:
+                apply_demo_state(db)
+            except Exception:  # noqa: BLE001 - never break the API for demo data
+                logger.warning("Unable to apply the captured demo state", exc_info=True)
+                db.rollback()
+            finally:
+                db.close()
+        await self.app(scope, receive, send)
+
+
+app = MapPrefix(BootstrapDemoState(replica_app))
 
 __all__ = ["app"]
