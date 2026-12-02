@@ -9,6 +9,9 @@
     "api/replica.py": {
       "maxDuration": 30,
       "includeFiles": "replica/**"
+    },
+    "api/test.py": {
+      "maxDuration": 10
     }
   },
   "rewrites": [
