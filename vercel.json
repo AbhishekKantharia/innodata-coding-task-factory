@@ -2,12 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "cd frontend && npm ci && npm run build",
   "functions": {
-    "api.py": {}
+    "api/index.py": {}
   },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api.py"
+      "destination": "/api/index.py"
     }
   ]
 }
