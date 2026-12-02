@@ -25,7 +25,7 @@ if DATABASE_URL.startswith("postgresql://"):
         import psycopg  # noqa: F401
         DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgresql://"):]
     except ImportError:
-        pass
+        DATABASE_URL = _DEFAULT_SQLITE_URL
 
 _IS_SQLITE = DATABASE_URL.startswith("sqlite")
 
