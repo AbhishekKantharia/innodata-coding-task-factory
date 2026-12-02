@@ -1,0 +1,128 @@
+[
+  {
+    "order": 1,
+    "video_id": "UzxYlbK2c7E",
+    "title": "Lecture 1 | Stanford Machine Learning (Andrew Ng) — Supervised Learning & Course Overview",
+    "duration": "1:08:40"
+  },
+  {
+    "order": 2,
+    "video_id": "5u4G23_OohI",
+    "title": "Lecture 2 | Stanford CS229 — Linear Regression, Gradient Descent & Normal Equations",
+    "duration": "1:16:15"
+  },
+  {
+    "order": 3,
+    "video_id": "HZ4cvaztQEs",
+    "title": "Lecture 3 | Stanford CS229 — Locally Weighted & Logistic Regression",
+    "duration": "1:13:13"
+  },
+  {
+    "order": 4,
+    "video_id": "nLKOQfKLUks",
+    "title": "Lecture 4 | Stanford CS229 — Perceptron, Exponential Family & Generalized Linear Models",
+    "duration": "1:13:06"
+  },
+  {
+    "order": 5,
+    "video_id": "qRJ3GKMOFrE",
+    "title": "Lecture 5 | Stanford CS229 — Gaussian Discriminant Analysis (GDA) & Naive Bayes",
+    "duration": "1:15:31"
+  },
+  {
+    "order": 6,
+    "video_id": "qyyJKd-zXRE",
+    "title": "Lecture 6 | Stanford CS229 — Support Vector Machines (Optimal Margin Classifier)",
+    "duration": "1:13:09"
+  },
+  {
+    "order": 7,
+    "video_id": "s8B4A5ubw6c",
+    "title": "Lecture 7 | Stanford CS229 — Kernels, Mercer's Theorem & Non-Linear Decision Boundaries",
+    "duration": "1:15:44"
+  },
+  {
+    "order": 8,
+    "video_id": "bUv9bfMPMb4",
+    "title": "Lecture 8 | Stanford CS229 — Model Selection, Regularization & Cross-Validation",
+    "duration": "1:17:18"
+  },
+  {
+    "order": 9,
+    "video_id": "tojaGtMPo5U",
+    "title": "Lecture 9 | Stanford CS229 — Statistical Learning Theory, Bias-Variance & VC Dimension",
+    "duration": "1:14:18"
+  },
+  {
+    "order": 10,
+    "video_id": "0kWZoyNRxTY",
+    "title": "Lecture 10 | Stanford CS229 — Ensembles, Decision Trees & Feature Selection",
+    "duration": "1:12:56"
+  },
+  {
+    "order": 11,
+    "video_id": "PySo_6S4ZAg",
+    "title": "Stanford CS230 Deep Learning — Lecture 1: Neural Networks & Modern AI (Andrew Ng)",
+    "duration": "1:07:52"
+  },
+  {
+    "order": 12,
+    "video_id": "sQ8T9b-uGVE",
+    "title": "Lecture 11 | Stanford CS229 — Bayesian Statistics, Neural Backprop & Regularization",
+    "duration": "1:22:19"
+  },
+  {
+    "order": 13,
+    "video_id": "ZZGTuAkF-Hw",
+    "title": "Lecture 12 | Stanford CS229 — Debugging ML Systems, Error Analysis & K-Means",
+    "duration": "1:14:22"
+  },
+  {
+    "order": 14,
+    "video_id": "LBtuYU-HfUg",
+    "title": "Lecture 13 | Stanford CS229 — Gaussian Mixture Models & Expectation-Maximization (EM)",
+    "duration": "1:14:57"
+  },
+  {
+    "order": 15,
+    "video_id": "ey2PE5xi9-A",
+    "title": "Lecture 14 | Stanford CS229 — EM Algorithm Convergence & Factor Analysis",
+    "duration": "1:20:39"
+  },
+  {
+    "order": 16,
+    "video_id": "QGd06MTRMHs",
+    "title": "Lecture 15 | Stanford CS229 — Principal Component Analysis (PCA) & Dimensionality Reduction",
+    "duration": "1:17:18"
+  },
+  {
+    "order": 17,
+    "video_id": "RtxI449ZjSc",
+    "title": "Lecture 16 | Stanford CS229 — Independent Component Analysis (ICA) & Cocktail Party Problem",
+    "duration": "1:13:05"
+  },
+  {
+    "order": 18,
+    "video_id": "LKdFTsM3hl4",
+    "title": "Lecture 17 | Stanford CS229 — Markov Decision Processes (MDPs) & Bellman Equations",
+    "duration": "1:16:59"
+  },
+  {
+    "order": 19,
+    "video_id": "-ff6l5D8-j8",
+    "title": "Lecture 18 | Stanford CS229 — Value Iteration, Policy Iteration & Continuous State MDPs",
+    "duration": "1:16:37"
+  },
+  {
+    "order": 20,
+    "video_id": "UFH5ibWnA7g",
+    "title": "Lecture 19 | Stanford CS229 — Fitted Value Iteration & LQR Continuous Control",
+    "duration": "1:15:55"
+  },
+  {
+    "order": 21,
+    "video_id": "yCqPMD6coO8",
+    "title": "Lecture 20 | Stanford CS229 — RL Debugging, Inverse RL & Partially Observable MDPs",
+    "duration": "1:16:39"
+  }
+]

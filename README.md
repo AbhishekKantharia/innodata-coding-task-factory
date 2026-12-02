@@ -76,6 +76,20 @@ uvicorn backend.main:app --port 8000
 cd frontend && npm install && npm run dev            # http://localhost:5173
 ```
 
+### Full-stack website replica
+`frontend/` currently serves an exact replica of
+<https://coding-task-factory.vercel.app/>. The site's own FastAPI backend,
+SQLite database, seed catalogs, and certificate/PDF services are vendored under
+[`replica/`](./replica/README.md), so authentication, challenges, execution,
+courses, assessments, and credentials all work locally without the live service.
+The original Control Room sources remain under `frontend/src/`.
+
+```bash
+pip install -r replica/backend/requirements.txt
+python replica/run.py                               # API on http://127.0.0.1:8001
+cd frontend && npm install && npm run dev            # replica UI on http://localhost:5173
+```
+
 ---
 
 ## Repository Layout
@@ -83,7 +97,8 @@ cd frontend && npm install && npm run dev            # http://localhost:5173
 ```text
 task_factory/   Core pipeline + CLI (python -m task_factory)
 backend/        FastAPI + SQLite + SSE wrapper around task_factory
-frontend/       React + Vite + TypeScript + Tailwind Control Room
+frontend/       Replica production UI (+ original Control Room source in src/)
+replica/        Self-hosted replica API, SQLite database, and seed catalogs
 tests/          Unit & integration tests for the factory itself
 artifacts/      Curated Harbor task packages, validation evidence, recorded LLM I/O
 docs/           Architecture, contracts, plans, submission write-up

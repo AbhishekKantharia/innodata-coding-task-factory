@@ -37,7 +37,7 @@ task_factory = ["templates/harbor/*", "prompts/*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # "fixtures" keeps tests/fixtures/sample_task/tests/test_feature_*.py (a Harbor payload) out of collection.
-norecursedirs = ["artifacts", ".cache", "_tmp_*", "frontend", "node_modules", "fixtures", ".venv"]
+norecursedirs = ["artifacts", ".cache", "_tmp_*", "frontend", "replica", "node_modules", "fixtures", ".venv"]
 markers = [
     "docker: needs a Docker daemon",
     "harbor: needs the harbor CLI",
@@ -48,7 +48,7 @@ addopts = "-m 'not docker and not harbor and not llm'"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["_tmp_*", ".cache", "artifacts", "frontend"]
+extend-exclude = ["_tmp_*", ".cache", "artifacts", "frontend", "replica"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
