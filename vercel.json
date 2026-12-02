@@ -8,7 +8,7 @@
     },
     "api/replica.py": {
       "maxDuration": 30,
-      "includeFiles": "replica/backend/**"
+      "includeFiles": "replica/**"
     }
   },
   "rewrites": [
